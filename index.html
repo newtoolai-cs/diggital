@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Popup Variants</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #111;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+  }
+
+  @keyframes checkPop {
+    0%   { transform: scale(0); opacity: 0; }
+    65%  { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .sheet {
+    border-radius: 24px 24px 0 0;
+    padding: 20px 24px 40px;
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+    animation: slideUp 0.42s cubic-bezier(0.32, 0.72, 0, 1) both;
+    display: none;
+  }
+
+  .sheet.active { display: block; }
+
+  .handle {
+    width: 40px;
+    height: 4px;
+    border-radius: 2px;
+    margin: 0 auto 28px;
+  }
+
+  .circle {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    animation: checkPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.38s both;
+    opacity: 0;
+    animation-fill-mode: forwards;
+  }
+
+  .circle svg { width: 50px; height: 50px; }
+
+  .title {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 14px;
+    letter-spacing: -0.3px;
+  }
+
+  .desc {
+    font-size: 15px;
+    line-height: 1.65;
+    margin-bottom: 28px;
+    padding: 0 8px;
+  }
+
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 17px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+
+  .btn:active { opacity: 0.85; transform: scale(0.98); }
+
+  .nav {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+  }
+
+  .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .dot.active { background: #fff; border-color: #fff; }
+
+  .s1 { background: #fff; }
+  .s1 .handle { background: #bfdbfe; }
+  .s1 .circle { background: #2563eb; }
+  .s1 .title  { color: #1e3a5f; }
+  .s1 .desc   { color: #3b82f6; }
+  .s1 .btn    { background: #2563eb; color: #fff; }
+
+  .s2 { background: #fff; }
+  .s2 .handle { background: #fbcfe8; }
+  .s2 .circle { background: #db2777; }
+  .s2 .title  { color: #831843; }
+  .s2 .desc   { color: #be185d; }
+  .s2 .btn    { background: #db2777; color: #fff; }
+
+  .s3 { background: #fff; }
+  .s3 .handle { background: #fed7aa; }
+  .s3 .circle { background: #ea580c; }
+  .s3 .title  { color: #431407; }
+  .s3 .desc   { color: #c2410c; }
+  .s3 .btn    { background: #ea580c; color: #fff; }
+
+  .s4 { background: #fff; }
+  .s4 .handle { background: #ddd6fe; }
+  .s4 .circle { background: #7c3aed; }
+  .s4 .title  { color: #2e1065; }
+  .s4 .desc   { color: #6d28d9; }
+  .s4 .btn    { background: #7c3aed; color: #fff; }
+
+  .s5 { background: #fff; }
+  .s5 .handle { background: #99f6e4; }
+  .s5 .circle { background: #0d9488; }
+  .s5 .title  { color: #042f2e; }
+  .s5 .desc   { color: #0f766e; }
+  .s5 .btn    { background: #0d9488; color: #fff; }
+
+  .s6 { background: #fff; }
+  .s6 .handle { background: #fde68a; }
+  .s6 .circle { background: #d97706; }
+  .s6 .title  { color: #451a03; }
+  .s6 .desc   { color: #b45309; }
+  .s6 .btn    { background: #d97706; color: #fff; }
+</style>
+</head>
+<body>
+
+<div class="nav" id="nav">
+  <div class="dot active" onclick="show(1)"></div>
+  <div class="dot" onclick="show(2)"></div>
+  <div class="dot" onclick="show(3)"></div>
+  <div class="dot" onclick="show(4)"></div>
+  <div class="dot" onclick="show(5)"></div>
+  <div class="dot" onclick="show(6)"></div>
+</div>
+
+<div class="overlay">
+
+  <div class="sheet s1 active" id="s1">
+    <div class="handle"></div>
+    <div class="circle"><svg viewBox="0 0 50 50" fill="none"><path d="M10 26L21 37L40 14" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <p class="title">YOU HAVE BEEN SELECTED!</p>
+    <p class="desc">You've spent a lot of time on the platform and can now get rewards for every video you watch.</p>
+    <button class="btn">Learn More</button>
+  </div>
+
+  <div class="sheet s2" id="s2">
+    <div class="handle"></div>
+    <div class="circle"><svg viewBox="0 0 50 50" fill="none"><path d="M10 26L21 37L40 14" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <p class="title">YOU HAVE BEEN SELECTED!</p>
+    <p class="desc">You've spent a lot of time on the platform and can now get rewards for every video you watch.</p>
+    <button class="btn">Learn More</button>
+  </div>
+
+  <div class="sheet s3" id="s3">
+    <div class="handle"></div>
+    <div class="circle"><svg viewBox="0 0 50 50" fill="none"><path d="M10 26L21 37L40 14" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <p class="title">YOU HAVE BEEN SELECTED!</p>
+    <p class="desc">You've spent a lot of time on the platform and can now get rewards for every video you watch.</p>
+    <button class="btn">Learn More</button>
+  </div>
+
+  <div class="sheet s4" id="s4">
+    <div class="handle"></div>
+    <div class="circle"><svg viewBox="0 0 50 50" fill="none"><path d="M10 26L21 37L40 14" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <p class="title">YOU HAVE BEEN SELECTED!</p>
+    <p class="desc">You've spent a lot of time on the platform and can now get rewards for every video you watch.</p>
+    <button class="btn">Learn More</button>
+  </div>
+
+  <div class="sheet s5" id="s5">
+    <div class="handle"></div>
+    <div class="circle"><svg viewBox="0 0 50 50" fill="none"><path d="M10 26L21 37L40 14" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <p class="title">YOU HAVE BEEN SELECTED!</p>
+    <p class="desc">You've spent a lot of time on the platform and can now get rewards for every video you watch.</p>
+    <button class="btn">Learn More</button>
+  </div>
+
+  <div class="sheet s6" id="s6">
+    <div class="handle"></div>
+    <div class="circle"><svg viewBox="0 0 50 50" fill="none"><path d="M10 26L21 37L40 14" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <p class="title">YOU HAVE BEEN SELECTED!</p>
+    <p class="desc">You've spent a lot of time on the platform and can now get rewards for every video you watch.</p>
+    <button class="btn">Learn More</button>
+  </div>
+
+</div>
+
+<script>
+function show(n) {
+  for (var i = 1; i <= 6; i++) {
+    document.getElementById('s' + i).classList.remove('active');
+    document.querySelectorAll('.dot')[i - 1].classList.remove('active');
+  }
+  var el = document.getElementById('s' + n);
+  el.classList.add('active');
+  el.style.animation = 'none';
+  el.offsetHeight;
+  el.style.animation = '';
+  document.querySelectorAll('.dot')[n - 1].classList.add('active');
+}
+</script>
+
+</body>
+</html>
